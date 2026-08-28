@@ -1,8 +1,11 @@
 from fastapi import FastAPI
 from routers import posts, users, auth
 from fastapi.middleware.cors import CORSMiddleware
+from database import engine, Base
 
 app = FastAPI()
+
+Base.metadata.create_all(bind=engine)
 
 origins = ["*"]
 
