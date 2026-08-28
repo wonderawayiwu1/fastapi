@@ -5,14 +5,16 @@ from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.orm import Session
 import schemas, models
 from database import get_db
-# from config import settings
+# from config import settings  # commented out: was used to load from .env via pydantic-settings
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
 
-# SECRET_KEY = settings.secret_key
-# ALGORITHM = settings.algorithm
-# ACCESS_TOKEN_EXPIRE_MINUTES = settings.access_token_expire_minutes
+# SECRET_KEY = settings.secret_key          # commented out: replaced by hardcoded value below
+# ALGORITHM = settings.algorithm            # commented out: replaced by hardcoded value below
+# ACCESS_TOKEN_EXPIRE_MINUTES = settings.access_token_expire_minutes  # commented out: replaced below
 
+# MODIFY: On Render, it's safer to set these as environment variables in the dashboard
+# and read them with os.getenv(). The hardcoded values below work but expose secrets in code.
 SECRET_KEY = "09d25e094faa6ca2556c818166b7a9563b93f7099f6f0f4caa6cf63b88e8d3e7"
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30

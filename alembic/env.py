@@ -5,12 +5,21 @@ from sqlalchemy import pool
 
 from alembic import context
 from models import Base
-from config import settings
+# from config import settings  # commented out: was used to load from .env via pydantic-settings
+import os
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
-config.set_main_option("sqlalchemy.url", f"postgresql://{settings.database_username}:{settings.database_password}@{settings.database_hostname}:{settings.database_port}/{settings.database_name}")
+
+# MODIFY: On Render, DATABASE_URL is set automatically when you attach a Postgres database.
+# Render uses 'postgres://' scheme, so we replace it with 'postgresql://' for SQLAlchemy.
+# The fallback is for local dev only.
+raw_db_url = os.getenv('DATABASE_URL', 'postgresql://postgres:wonder123@localhost:5432/fastapi')
+db_url = raw_db_url.replace('postgres://', 'postgresql://', 1)
+config.set_main_option("sqlalchemy.url", db_url)
+# config.set_main_option("sqlalchemy.url", f"postgresql://{settings.database_username}:{settings.database_password}@{settings.database_hostname}:{settings.database_port}/{settings.database_name}")
+# ^ commented out: replaced by os.getenv above for Render compatibility
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
