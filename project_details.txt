@@ -1,0 +1,6 @@
+host name
+https://fastapi-fsou.onrender.com/
+
+
+internal url --- postgresql://fastapi_db_9eij_user:DppehQqcgIA96Fn9ywdNmNUBT061ZAvv@dpg-da8c0von74is73dgdfu0-a/fastapi_db_9eij
+external url  --- postgresql://fastapi_db_9eij_user:DppehQqcgIA96Fn9ywdNmNUBT061ZAvv@dpg-da8c0von74is73dgdfu0-a.oregon-postgres.render.com/fastapi_db_9eij
